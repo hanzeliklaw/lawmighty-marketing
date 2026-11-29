@@ -1,3 +1,4 @@
+<!-- Promo clips (Nov 29): MightyAnalyzer clip in that card, AI Agent Access clip in that section. 16:9 players with poster frames. LawPay copy and brand assets unchanged. — delivered 2026-11-29 -->
 <!-- AI Agent Access (Nov 29): homepage showcase, comparison row, wins bullet, hero link, and a security-page note. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to the firm portal — included in the flat $29.99 plan. LawPay copy unchanged. — delivered 2026-11-29 -->
 <!-- privacy + terms (Nov 22): footer links to /privacy and /terms; Netlify 301 redirects send those URLs to the app legal pages so the Google OAuth consent-screen URLs reach https://app.lawmighty.com/privacy and https://app.lawmighty.com/terms — delivered 2026-11-22 -->
 <!-- in-app LawPay (Nov 9): mobile invoice payment is in the app through LawPay secure fields, card or bank (eCheck), including a chosen saved card or bank account. Autopay is claimed for a saved card or bank account. Partner kicker unchanged. 8am approved this wording on Nov 10, 2026. — delivered 2026-11-09 -->
@@ -294,6 +295,30 @@
   .agent-cta { margin-top: 2.25rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
   .agent-cta .fine { font-size: 0.95rem; color: rgba(245,241,232,0.78); }
   @media (max-width: 900px) { .agent-grid { grid-template-columns: 1fr; } }
+
+  /* Promo clips — 16:9, inside the navy feature sections */
+  .promo {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(245,241,232,0.22);
+    box-shadow: 0 16px 40px rgba(8,12,28,0.35);
+    background: var(--navy-deep);
+  }
+  .promo video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    background: var(--navy-deep);
+  }
+  .agent .promo { margin-bottom: 2rem; }
+  .disc .promo { margin-top: 0.75rem; }
+  .promo-kicker { margin: 1.75rem 0 0; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra-light); font-weight: 700; }
 
   @media (max-width: 760px) {
     .savings-band { grid-template-columns: repeat(2, 1fr); gap: 20px 8px; padding: 1.75rem; }
@@ -600,6 +625,11 @@
           <h2>Your own AI assistant, connected to your firm's portal.</h2>
           <p>Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant directly to your firm's LawMighty portal. Ask about clients, balances, invoices, payments, and upcoming dates — from the office, or on the go from your phone. Included with every firm.</p>
         </div>
+        <figure class="promo">
+          <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-ai-agent-poster.jpg" aria-label="AI Agent Access">
+            <source src="/assets/videos/lawmighty-ai-agent-clip.mp4" type="video/mp4">
+          </video>
+        </figure>
         <div class="agent-grid">
           <div class="agent-card">
             <span class="eyebrow">Connect</span>
@@ -713,6 +743,12 @@
             </ul>
           </div>
         </div>
+        <p class="promo-kicker">MightyAnalyzer&trade;</p>
+        <figure class="promo">
+          <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-mightyanalyzer-poster.jpg" aria-label="MightyAnalyzer">
+            <source src="/assets/videos/lawmighty-mightyanalyzer-clip.mp4" type="video/mp4">
+          </video>
+        </figure>
         <div class="disc-strip">
           <div><strong>Responses, too</strong>Send incoming requests to your client through the portal. They answer online; you review and generate the response document.</div>
           <div><strong>Pay per use, not per tier</strong>AI runs are metered by credit &mdash; no "AI plan" to upgrade to, and a failed run never costs a credit. A full MightyAnalyzer&trade; pass on a production runs around $20. Done by hand, the same review is hours of attorney or paralegal time &mdash; $600 or more at billable rates. And because it's a discrete case cost, you can pass the run through to the client instead of eating the hours.</div>
