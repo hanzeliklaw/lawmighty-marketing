@@ -1,3 +1,5 @@
+<!-- Promo clips (Nov 29): MightyAnalyzer clip in that card, AI Agent Access clip in that section. 16:9 players with poster frames. LawPay copy and brand assets unchanged. — delivered 2026-11-29 -->
+<!-- AI Agent Access (Nov 29): homepage showcase, comparison row, wins bullet, hero link, and a security-page note. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to the firm portal — included in the flat $29.99 plan. LawPay copy unchanged. — delivered 2026-11-29 -->
 <!-- privacy + terms (Nov 22): footer links to /privacy and /terms; Netlify 301 redirects send those URLs to the app legal pages so the Google OAuth consent-screen URLs reach https://app.lawmighty.com/privacy and https://app.lawmighty.com/terms — delivered 2026-11-22 -->
 <!-- in-app LawPay (Nov 9): mobile invoice payment is in the app through LawPay secure fields, card or bank (eCheck), including a chosen saved card or bank account. Autopay is claimed for a saved card or bank account. Partner kicker unchanged. 8am approved this wording on Nov 10, 2026. — delivered 2026-11-09 -->
 <!-- e-sign + MightyExchange + LawMighty brand (Nov 9): native e-signature is shipped (drawn signature, typed fallback, web portal and mobile app, signing record embedded on the certificate page); comparison cell roadmap → check; the still-building e-sign bullet moves to wins. MightyExchange™ document sharing between firms is live in a first version; the integration-marketplace row stays in development for third-party software. Visible Lawmighty → LawMighty. LawPay wording unchanged. — delivered 2026-11-09 -->
@@ -27,10 +29,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LawMighty — Practice management software for small law firms</title>
-<meta name="description" content="One flat rate. Unlimited users. Practice management built by attorneys, for the small firms who actually need it — with MightyDiscovery™ and MightyAnalyzer™ discovery tools for civil and criminal-defense practice built in. See how LawMighty compares to Clio, Smokeball, PracticePanther, and MyCase. Now accepting applications.">
+<meta name="description" content="One flat rate. Unlimited users. Practice management built by attorneys, for the small firms who actually need it — with MightyDiscovery™, MightyAnalyzer™, and AI Agent Access included. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to your LawMighty portal. See how LawMighty compares to Clio, Smokeball, PracticePanther, and MyCase. Now accepting applications.">
 <meta name="theme-color" content="#16224a">
 <meta property="og:title" content="LawMighty — Practice management software for small law firms">
-<meta property="og:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it. Now accepting applications.">
+<meta property="og:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Now accepting applications.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://lawmighty.com/">
 <meta property="og:url" content="https://lawmighty.com">
@@ -44,7 +46,7 @@
 <meta name="twitter:image" content="https://lawmighty.com/og-image.png?v=2">
 <meta name="twitter:image:alt" content="LawMighty — practice management software, $29.99 per month per firm, unlimited users.">
 <meta name="twitter:title" content="LawMighty — Practice management software for small law firms">
-<meta name="twitter:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it. Now accepting applications.">
+<meta name="twitter:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Now accepting applications.">
 <style>
   :root {
     --navy-deep: #0F1838;
@@ -277,11 +279,52 @@
   .disc-cta .fine { font-size: 0.9rem; color: rgba(245,241,232,0.7); }
   footer .accent { color: var(--terra-light); }
 
+  /* ───────── AI Agent Access ───────── */
+  .agent { background: var(--navy); color: var(--cream); }
+  .agent .section-head .kicker { color: var(--terra-light); }
+  .agent .section-head h2 { color: #fff; }
+  .agent .section-head p { color: rgba(245,241,232,0.78); }
+  .agent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .agent-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(245,241,232,0.16); border-radius: 14px; padding: 1.75rem; }
+  .agent-card .eyebrow { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra-light); font-weight: 700; display: block; margin-bottom: 0.6rem; }
+  .agent-card h3 { font-size: 1.35rem; font-weight: normal; color: #fff; margin-bottom: 0.7rem; line-height: 1.25; }
+  .agent-card p { color: rgba(245,241,232,0.88); font-size: 0.98rem; line-height: 1.55; }
+  .agent-strip { margin-top: 1.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .agent-strip div { background: rgba(255,255,255,0.04); border: 1px solid rgba(245,241,232,0.12); border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.95rem; color: rgba(245,241,232,0.85); }
+  .agent-strip strong { display: block; color: #fff; font-family: var(--display); font-weight: normal; font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .agent-cta { margin-top: 2.25rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .agent-cta .fine { font-size: 0.95rem; color: rgba(245,241,232,0.78); }
+  @media (max-width: 900px) { .agent-grid { grid-template-columns: 1fr; } }
+
+  /* Promo clips — 16:9, inside the navy feature sections */
+  .promo {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(245,241,232,0.22);
+    box-shadow: 0 16px 40px rgba(8,12,28,0.35);
+    background: var(--navy-deep);
+  }
+  .promo video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    background: var(--navy-deep);
+  }
+  .agent .promo { margin-bottom: 2rem; }
+  .disc .promo { margin-top: 0.75rem; }
+  .promo-kicker { margin: 1.75rem 0 0; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra-light); font-weight: 700; }
+
   @media (max-width: 760px) {
     .savings-band { grid-template-columns: repeat(2, 1fr); gap: 20px 8px; padding: 1.75rem; }
     .savings-cell:nth-child(2)::after { display: none; }
     .cols { grid-template-columns: 1fr; }
-    .disc-grid, .disc-strip { grid-template-columns: 1fr; }
+    .disc-grid, .disc-strip, .agent-strip { grid-template-columns: 1fr; }
     section { padding: 3.25rem 0; }
     .early { padding: 2.5rem 1.25rem; }
     .submit-btn { width: 100%; }
@@ -364,13 +407,13 @@
   "applicationCategory": "BusinessApplication",
   "applicationSubCategory": "Legal Practice Management",
   "operatingSystem": "Web",
-  "description": "Practice management software for small law firms. One flat rate per firm, unlimited users.",
+  "description": "Practice management software for small law firms. One flat rate per firm, unlimited users. AI Agent Access included.",
   "url": "https://lawmighty.com",
   "offers": {
     "@type": "Offer",
     "price": "29.99",
     "priceCurrency": "USD",
-    "description": "Flat per-firm subscription, unlimited users."
+    "description": "Flat per-firm subscription, unlimited users. AI Agent Access included."
   },
   "publisher": {
     "@type": "Organization",
@@ -401,6 +444,7 @@
       <div class="hero-cta">
         <a href="#early" class="btn btn-primary">Apply for access</a>
         <a href="#discovery" class="btn btn-ghost">See the discovery tools</a>
+        <a href="#agent" class="btn btn-ghost">AI Agent Access</a>
         <a href="#payments" class="btn btn-ghost">LawPay payments</a><!-- pkg178 v2 -->
         <a href="#compare" class="btn btn-ghost">See how we compare</a>
         <a href="/deck/" class="btn btn-ghost">View the deck</a>
@@ -424,10 +468,10 @@
   <main>
     <!-- PROMISE -->
     <div class="intro">
-      <p class="vision">LawMighty is a multi-tenant legal practice management platform for solo and small U.S. law firms. Client onboarding, document generation, e-discovery, billing, calendar, and matter management — built by a practicing attorney, with AI-assisted drafting included. Unlimited users. Built on the working internal portal of a Tennessee law firm.</p>
+      <p class="vision">LawMighty is a multi-tenant legal practice management platform for solo and small U.S. law firms. Client onboarding, document generation, e-discovery, billing, calendar, and matter management — built by a practicing attorney, with AI-assisted drafting and AI Agent Access included. Unlimited users. Built on the working internal portal of a Tennessee law firm.</p>
       <div class="price-card" role="note">
         <span class="price">$29.99 per firm, per month.</span>
-        <span class="users">Unlimited users. No per-seat tax.</span>
+        <span class="users">Unlimited users. No per-seat tax. AI Agent Access included.</span>
       </div>
     </div>
 
@@ -462,7 +506,7 @@
               </tr>
               <tr>
                 <td>Entry tier</td>
-                <td class="us" data-label="LawMighty"><span class="price-big">$29.99</span><span class="note-sm">all features — AI billed per use</span></td>
+                <td class="us" data-label="LawMighty"><span class="price-big">$29.99</span><span class="note-sm">all features — discovery AI billed per use</span></td>
                 <td data-label="Clio Manage">$49 <span class="note-sm">EasyStart</span></td>
                 <td data-label="Smokeball">$49 <span class="note-sm">Bill</span></td>
                 <td data-label="PracticePanther">$49 <span class="note-sm">Solo — 1 user only</span></td>
@@ -526,7 +570,7 @@
             </tbody>
           </table>
         </div>
-        <p class="disclaimer">Competitor figures are published per-user list pricing as of October 2026, calculated at the named tier with annual billing where it lowers the price, and exclude payment-processing fees, add-on products, and onboarding charges. LawMighty's price is the flat per-firm subscription; AI-powered generation is billed per transaction at minimal cost. Where a vendor quotes a tier individually (Smokeball Boost, Grow, and Prosper+), no annual figure is shown. Pricing changes often — verify current rates directly with each vendor.</p>
+        <p class="disclaimer">Competitor figures are published per-user list pricing as of October 2026, calculated at the named tier with annual billing where it lowers the price, and exclude payment-processing fees, add-on products, and onboarding charges. LawMighty's price is the flat per-firm subscription, and AI Agent Access is included in it. AI-powered generation is billed per transaction at minimal cost. Where a vendor quotes a tier individually (Smokeball Boost, Grow, and Prosper+), no annual figure is shown. Pricing changes often — verify current rates directly with each vendor.</p>
         <p class="disclaimer" style="margin-top:1rem;"><a href="/LawMighty-Overview.pdf" style="color:var(--terra);font-weight:600;">Download the overview (PDF) &rarr;</a> &nbsp;&middot;&nbsp; <a href="/deck/" style="color:var(--terra);font-weight:600;">or view the deck in your browser &rarr;</a></p>
       </div>
     </section>
@@ -558,6 +602,7 @@
               <tr><td>Client portal</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="partial">Essentials+</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
               <tr><td>AI discovery drafting<span class="note-sm">MightyDiscovery™ — interrogatories &amp; RFPs drafted from the pleadings</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> built in</td><td data-label="Clio"><span class="partial">add-on</span></td><td data-label="Smokeball"><span class="partial">limited</span></td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="partial">general AI</span></td></tr>
               <tr><td>Discovery production analysis<span class="note-sm">MightyAnalyzer™ — deficiencies &amp; evasions in the other side's responses</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> built in</td><td data-label="Clio"><span class="no">—</span></td><td data-label="Smokeball"><span class="no">—</span></td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="no">—</span></td></tr>
+              <tr><td>AI Agent Access<span class="note-sm">Your own assistant, connected to the firm portal</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> included<span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant. Firm permissions, an activity log, and undo.</span></td><td data-label="Clio"><span class="partial">Claude &amp; Codex</span><span class="note-sm" style="display:block">Clio Work</span></td><td data-label="Smokeball"><span class="no">—</span></td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="partial">Claude</span><span class="note-sm" style="display:block">paid plans</span></td></tr>
               <tr><td>Family-law depth<span class="note-sm">child support calc, parenting plans, juvenile forms</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> out of the box</td><td data-label="Clio"><span class="partial">generic</span></td><td data-label="Smokeball"><span class="partial">strong forms</span></td><td data-label="PracticePanther"><span class="partial">generic</span></td><td data-label="MyCase"><span class="partial">generic</span></td></tr>
               <tr><td>Conflict checker &amp; contacts import</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
               <tr><td>One-click Clio data import</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="no">n/a</span></td><td data-label="Smokeball"><span class="partial">migration svc</span></td><td data-label="PracticePanther"><span class="partial">migration svc</span></td><td data-label="MyCase"><span class="partial">migration svc</span></td></tr>
@@ -569,6 +614,48 @@
               <tr><td>Integration marketplace</td><td class="us" data-label="LawMighty"><span class="partial">in development</span><span class="note-sm" style="font-weight:400">Third-party software</span></td><td data-label="Clio"><span class="yes">✓</span> 250+</td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="agent" id="agent">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">AI Agent Access</span>
+          <h2>Your own AI assistant, connected to your firm's portal.</h2>
+          <p>Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant directly to your firm's LawMighty portal. Ask about clients, balances, invoices, payments, and upcoming dates — from the office, or on the go from your phone. Included with every firm.</p>
+        </div>
+        <figure class="promo">
+          <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-ai-agent-poster.jpg" aria-label="AI Agent Access">
+            <source src="/assets/videos/lawmighty-ai-agent-clip.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <div class="agent-grid">
+          <div class="agent-card">
+            <span class="eyebrow">Connect</span>
+            <h3>The assistant you already use</h3>
+            <p>Link a personal AI agent to the portal. It connects as you, and it sees only what your login is allowed to see. A client the firm has withheld from assistants stays withheld.</p>
+          </div>
+          <div class="agent-card">
+            <span class="eyebrow">Ask</span>
+            <h3>Clients, balances, and the calendar</h3>
+            <p>Ask in ordinary language. A client's balance, which invoices are open, whether a payment has posted, or which dates fall before 04/30/2026. Answers come from the firm's records. Card numbers and bank account numbers stay out of the reply.</p>
+          </div>
+          <div class="agent-card">
+            <span class="eyebrow">Act, when the firm allows it</span>
+            <h3>Time entries and case dates</h3>
+            <p>The firm can allow the assistant to log a time entry or add a case date. Sending email, issuing an invoice, and moving money stay with the people at the firm.</p>
+          </div>
+        </div>
+        <div class="agent-strip">
+          <div><strong>Firm-level permissions</strong>The firm decides who may connect an assistant, and which actions that assistant may take.</div>
+          <div><strong>Activity log</strong>Every question and every action is written to a log the firm can review.</div>
+          <div><strong>Undo</strong>An action taken through the assistant can be undone from the portal.</div>
+          <div><strong>From your phone</strong>The same connection works wherever that assistant works, including on the go from your phone.</div>
+        </div>
+        <div class="agent-cta">
+          <a href="#early" class="btn btn-primary">Apply for access</a>
+          <span class="fine">Included in the flat $29.99 per firm, per month. Unlimited users.</span>
         </div>
       </div>
     </section>
@@ -656,6 +743,12 @@
             </ul>
           </div>
         </div>
+        <p class="promo-kicker">MightyAnalyzer&trade;</p>
+        <figure class="promo">
+          <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-mightyanalyzer-poster.jpg" aria-label="MightyAnalyzer">
+            <source src="/assets/videos/lawmighty-mightyanalyzer-clip.mp4" type="video/mp4">
+          </video>
+        </figure>
         <div class="disc-strip">
           <div><strong>Responses, too</strong>Send incoming requests to your client through the portal. They answer online; you review and generate the response document.</div>
           <div><strong>Pay per use, not per tier</strong>AI runs are metered by credit &mdash; no "AI plan" to upgrade to, and a failed run never costs a credit. A full MightyAnalyzer&trade; pass on a production runs around $20. Done by hand, the same review is hours of attorney or paralegal time &mdash; $600 or more at billable rates. And because it's a discrete case cost, you can pass the run through to the client instead of eating the hours.</div>
@@ -678,8 +771,9 @@
             <ul>
               <li><strong>Flat per-firm pricing.</strong> <span>Add staff without adding cost. A 5-person firm saves roughly $4,000–$5,000 a year.</span></li>
               <li><strong>AI built into the workflow.</strong> <span>MightyDiscovery™ drafting and MightyAnalyzer™ production analysis are core features, not a premium upsell — metered per use, never a tier.</span></li>
+              <li><strong>AI Agent Access.</strong> <span>Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to your firm's portal. Ask about clients, balances, invoices, payments, and upcoming dates from anywhere, including on the go from your phone. Logging a time entry or adding a case date stays behind firm-level permissions, with an activity log and undo. Included in the flat $29.99.</span></li>
               <li><strong>Real family-law substance.</strong> <span>TN child support calculator, parenting plan generator, and juvenile forms ship working.</span></li>
-              <li><strong>No tier hostage-taking.</strong> <span>Trust accounting, client portal, and document generation are all in the base price.</span></li>
+              <li><strong>No tier hostage-taking.</strong> <span>Trust accounting, the client portal, document generation, and AI Agent Access are all in the base price.</span></li>
               <li><strong>Native mobile apps — now live.</strong> <span>The native iOS and Android apps are on the App&nbsp;Store and Google Play today, included in the flat price. They include a client portal where clients sign in to see their case, documents, messages and invoices. Clients pay an invoice in the app by card or bank (eCheck) through LawPay's secure fields, and can choose a saved card or bank account.</span>
                 <div class="store-badges">
                   <a href="https://apps.apple.com/us/app/lawmighty/id6794940293" target="_blank" rel="noopener"><img class="badge-apple" alt="Download on the App Store" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us"></a>
