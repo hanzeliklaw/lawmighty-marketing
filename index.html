@@ -1,3 +1,4 @@
+<!-- Platform overview (Nov 29): 16:9 player immediately below the hero, same promo frame as the other clips. LawPay copy and brand assets unchanged. — delivered 2026-11-29 -->
 <!-- Promo clips (Nov 29): MightyAnalyzer clip in that card, AI Agent Access clip in that section. 16:9 players with poster frames. LawPay copy and brand assets unchanged. — delivered 2026-11-29 -->
 <!-- AI Agent Access (Nov 29): homepage showcase, comparison row, wins bullet, hero link, and a security-page note. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to the firm portal — included in the flat $29.99 plan. LawPay copy unchanged. — delivered 2026-11-29 -->
 <!-- privacy + terms (Nov 22): footer links to /privacy and /terms; Netlify 301 redirects send those URLs to the app legal pages so the Google OAuth consent-screen URLs reach https://app.lawmighty.com/privacy and https://app.lawmighty.com/terms — delivered 2026-11-22 -->
@@ -320,6 +321,10 @@
   .disc .promo { margin-top: 0.75rem; }
   .promo-kicker { margin: 1.75rem 0 0; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra-light); font-weight: 700; }
 
+  /* Platform overview — same navy frame as the other promo players, directly under the hero */
+  .overview-band { background: var(--navy-grad); color: var(--cream); padding: 0 0 3.5rem; }
+  .overview-band .promo-kicker { margin: 0 0 0.9rem; text-align: center; }
+
   @media (max-width: 760px) {
     .savings-band { grid-template-columns: repeat(2, 1fr); gap: 20px 8px; padding: 1.75rem; }
     .savings-cell:nth-child(2)::after { display: none; }
@@ -451,6 +456,17 @@
       </div>
     </div>
   </header>
+
+  <section class="overview-band" aria-label="LawMighty platform overview">
+    <div class="wrap">
+      <p class="promo-kicker">See the platform</p>
+      <figure class="promo">
+        <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-overview-poster.jpg" aria-label="LawMighty platform overview">
+          <source src="/assets/videos/lawmighty-overview.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+  </section>
 
   <!-- pkg178 v2 — LawPay partnership band -->
   <div class="lp-band" role="note">
