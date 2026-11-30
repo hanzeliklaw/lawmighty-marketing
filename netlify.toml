@@ -25,3 +25,22 @@
   to = "https://app.lawmighty.com/terms"
   status = 301
   force = true
+
+# Wave 1 security headers for every response.
+# CSP is limited to what the static pages actually load:
+# - inline <style>, style attributes, and inline <script> on /, /security/, and /deck/
+# - /deck/ unpacks its bundled JS and screenshots as blob: URLs, its woff2 files as data: URLs,
+#   and evaluates the slide component with new Function (script-src needs 'unsafe-eval')
+# - homepage images: data: logo, App Store badge, Google Play badge
+# - homepage videos and the LawPay SVG are same-origin
+# - the application form posts JSON to https://api.lawmighty.com/api/applications
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://toolbox.marketingtools.apple.com https://play.google.com; font-src 'self' data:; media-src 'self'; connect-src 'self' https://api.lawmighty.com; form-action 'self' https://api.lawmighty.com"
