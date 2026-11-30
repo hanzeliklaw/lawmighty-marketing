@@ -1,3 +1,4 @@
+<!-- Turnstile (Nov 30): the public application form renders a Cloudflare Turnstile Managed widget and sends turnstile_token plus form_loaded_at with the JSON POST to https://api.lawmighty.com/api/applications. CSP allows challenges.cloudflare.com. LawPay copy and brand assets unchanged. — delivered 2026-11-30 -->
 <!-- Platform overview (Nov 29): 16:9 player immediately below the hero, same promo frame as the other clips. LawPay copy and brand assets unchanged. — delivered 2026-11-29 -->
 <!-- Promo clips (Nov 29): MightyAnalyzer clip in that card, AI Agent Access clip in that section. 16:9 players with poster frames. LawPay copy and brand assets unchanged. — delivered 2026-11-29 -->
 <!-- AI Agent Access (Nov 29): homepage showcase, comparison row, wins bullet, hero link, and a security-page note. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to the firm portal — included in the flat $29.99 plan. LawPay copy unchanged. — delivered 2026-11-29 -->
@@ -221,6 +222,24 @@
   .form-error { margin-top: 1rem; padding: 0.875rem 1rem; background: rgba(184,80,66,0.18); border-left: 3px solid var(--terra-light);
     color: var(--cream); font-size: 0.9rem; display: none; border-radius: 0 6px 6px 0; max-width: 36rem; margin-left: auto; margin-right: auto; }
   .form-error.show { display: block; }
+  /* Turnstile sits in the form grid, centered above the submit button, aligned with the white fields.
+     The managed widget is 300px wide, so the apply card's side padding tightens on small screens
+     instead of squashing or clipping the check. */
+  .app-form .turnstile-slot {
+    display: flex;
+    justify-content: center;
+    margin: 0.7rem 0 0.2rem;
+    min-height: 65px;
+  }
+  .app-form .cf-turnstile { line-height: 0; }
+  @media (max-width: 520px) {
+    #early .wrap { padding-left: 10px; padding-right: 10px; }
+    #early .early { padding-left: 10px; padding-right: 10px; }
+  }
+  @media (max-width: 360px) {
+    #early .wrap { padding-left: 4px; padding-right: 4px; }
+    #early .early { padding-left: 4px; padding-right: 4px; }
+  }
   @media (max-width: 560px) { .app-form { grid-template-columns: 1fr; } }
 
   /* ───────── Footer ───────── */
@@ -436,6 +455,7 @@
   }
 }
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -871,6 +891,9 @@
               <label for="a-web">Website</label>
               <input type="text" id="a-web" name="website" tabindex="-1" autocomplete="off">
             </div>
+            <div class="full turnstile-slot">
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGZvYVHcVQeksCOK" data-theme="light"></div>
+            </div>
             <div class="full" style="text-align:center;">
               <button type="submit" class="submit-btn" id="submit-btn">Apply for access</button>
             </div>
@@ -912,12 +935,33 @@
       var btn = document.getElementById('submit-btn');
       var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       var FALLBACK = 'Something went wrong sending your application. Please try again, or email mail@lawmighty.com and we will take it from there.';
+      var formLoadedAt = Date.now();
 
       function showError(msg) {
         errBox.textContent = msg || FALLBACK;
         errBox.classList.add('show');
         btn.disabled = false;
         btn.textContent = 'Apply for access';
+      }
+
+      function turnstileToken() {
+        var input = form.querySelector('[name="cf-turnstile-response"]');
+        var fromInput = input ? String(input.value || '').trim() : '';
+        if (fromInput) return fromInput;
+        try {
+          if (window.turnstile && typeof window.turnstile.getResponse === 'function') {
+            return String(window.turnstile.getResponse() || '').trim();
+          }
+        } catch (ignore) {}
+        return '';
+      }
+
+      function resetTurnstile() {
+        try {
+          if (window.turnstile && typeof window.turnstile.reset === 'function') {
+            window.turnstile.reset();
+          }
+        } catch (ignore) {}
       }
 
       form.addEventListener('submit', function (e) {
@@ -934,6 +978,12 @@
         }
         if (!emailRe.test(data.email)) { return showError('Please provide a valid email address.'); }
         if (!/^[A-Z]{2}$/.test(data.bar_state)) { return showError('Bar state must be a two-letter state abbreviation (e.g., TN).'); }
+        var token = turnstileToken();
+        if (!token) {
+          return showError('Please complete the verification check before submitting.');
+        }
+        data.turnstile_token = token;
+        data.form_loaded_at = formLoadedAt;
         if (!window.fetch) { return showError(); }
         btn.disabled = true;
         btn.textContent = 'Sending\u2026';
@@ -944,14 +994,20 @@
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (body) {
             if (res.ok && body.ok) {
+              formLoadedAt = Date.now();
+              resetTurnstile();
               form.style.display = 'none';
               success.classList.add('show');
               if (success.focus) success.focus();
               return;
             }
+            resetTurnstile();
             showError(body.error || FALLBACK);
           });
-        }).catch(function () { showError(); });
+        }).catch(function () {
+          resetTurnstile();
+          showError();
+        });
       });
     })();
   </script>
