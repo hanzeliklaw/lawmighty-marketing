@@ -1,3 +1,4 @@
+<!-- Import video (12/05/2026): the Switch from MyCase or Clio section plays the approved 16:9 import clip with a poster, controls, and no autoplay, same player as the other homepage videos. LawPay copy, brand assets, and the application form unchanged. — delivered 2026-12-05 -->
 <!-- MyCase and Clio import (12/05/2026): built-in import from MyCase or Clio in Firm Settings > Import Data. MyCase accepts the export zip as-is, or the CSVs. The summary flags likely duplicate clients to link, import as new, or skip. Imported clients start with client portal access off — no automatic logins or emails. Imports can be undone until staff start working in the files. Free custom migration from other providers stays. Comparison row, meta descriptions, and structured data updated. LawPay copy, brand assets, and the application form unchanged. — delivered 2026-12-05 -->
 <!-- MightyAnalyzer cloud folders (12/02/2026): the incoming-production lede no longer says to upload the production. A Google Drive or Dropbox folder, including subfolders, is read in memory to build the report and is not copied or stored. LawMighty keeps the finished report and basic file details (name, path, size, modified date). Google Drive access is read-only. Audio, video, and files over 150MB in that folder are skipped. LawPay copy and brand assets unchanged. — delivered 2026-12-02 -->
 <!-- Turnstile (Nov 30): the public application form renders a Cloudflare Turnstile Managed widget and sends turnstile_token plus form_loaded_at with the JSON POST to https://api.lawmighty.com/api/applications. CSP allows challenges.cloudflare.com. LawPay copy and brand assets unchanged. — delivered 2026-11-30 -->
@@ -328,6 +329,7 @@
   .switch-strip div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.95rem; color: #444; }
   .switch-strip strong { display: block; color: var(--navy-deep); font-family: var(--display); font-weight: normal; font-size: 1.1rem; margin-bottom: 0.25rem; }
   .switch-fine { margin: 1.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .switch .promo { margin-bottom: 2rem; }
 
   /* Promo clips — 16:9, inside the navy feature sections */
   .promo {
@@ -674,6 +676,11 @@
           <h2>Switch from MyCase or Clio in a few clicks.</h2>
           <p>Firm owners open Firm Settings and choose Import Data. Pick MyCase or Clio, review the summary, and run the import.</p>
         </div>
+        <figure class="promo">
+          <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-import-poster.png" aria-label="Switch from MyCase or Clio">
+            <source src="/assets/videos/lawmighty-import.mp4" type="video/mp4">
+          </video>
+        </figure>
         <div class="switch-grid">
           <div class="switch-card">
             <span class="eyebrow">Choose</span>

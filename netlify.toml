@@ -33,6 +33,11 @@
 #   and evaluates the slide component with new Function (script-src needs 'unsafe-eval')
 # - homepage images: data: logo, App Store badge, Google Play badge
 # - homepage videos and the LawPay SVG are same-origin
+# - /assets/videos/*.mp4 stay static files. Netlify Edge answers Range with
+#   206 and Accept-Ranges: bytes (verified on the overview clip). Do not
+#   rewrite or proxy these paths, gzip them, or set Accept-Ranges: none.
+#   A catch-all rewrite would replace the byte range with HTML and break
+#   seeking. Cache-Control is left to Netlify's static default.
 # - the application form posts JSON to https://api.lawmighty.com/api/applications
 # - Cloudflare Turnstile (Managed widget on the application form) needs
 #   https://challenges.cloudflare.com in script-src and frame-src.
