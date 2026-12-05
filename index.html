@@ -1,3 +1,5 @@
+<!-- Import video (12/05/2026): the Switch from MyCase or Clio section plays the approved 16:9 import clip with a poster, controls, and no autoplay, same player as the other homepage videos. LawPay copy, brand assets, and the application form unchanged. — delivered 2026-12-05 -->
+<!-- MyCase and Clio import (12/05/2026): built-in import from MyCase or Clio in Firm Settings > Import Data. MyCase accepts the export zip as-is, or the CSVs. The summary flags likely duplicate clients to link, import as new, or skip. Imported clients start with client portal access off — no automatic logins or emails. Imports can be undone until staff start working in the files. Free custom migration from other providers stays. Comparison row, meta descriptions, and structured data updated. LawPay copy, brand assets, and the application form unchanged. — delivered 2026-12-05 -->
 <!-- MightyAnalyzer cloud folders (12/02/2026): the incoming-production lede no longer says to upload the production. A Google Drive or Dropbox folder, including subfolders, is read in memory to build the report and is not copied or stored. LawMighty keeps the finished report and basic file details (name, path, size, modified date). Google Drive access is read-only. Audio, video, and files over 150MB in that folder are skipped. LawPay copy and brand assets unchanged. — delivered 2026-12-02 -->
 <!-- Turnstile (Nov 30): the public application form renders a Cloudflare Turnstile Managed widget and sends turnstile_token plus form_loaded_at with the JSON POST to https://api.lawmighty.com/api/applications. CSP allows challenges.cloudflare.com. LawPay copy and brand assets unchanged. — delivered 2026-11-30 -->
 <!-- Platform overview (Nov 29): 16:9 player immediately below the hero, same promo frame as the other clips. LawPay copy and brand assets unchanged. — delivered 2026-11-29 -->
@@ -32,10 +34,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LawMighty — Practice management software for small law firms</title>
-<meta name="description" content="One flat rate. Unlimited users. Practice management built by attorneys, for the small firms who actually need it — with MightyDiscovery™, MightyAnalyzer™, and AI Agent Access included. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to your LawMighty portal. See how LawMighty compares to Clio, Smokeball, PracticePanther, and MyCase. Now accepting applications.">
+<meta name="description" content="One flat rate. Unlimited users. Practice management built by attorneys, for the small firms who actually need it — with MightyDiscovery™, MightyAnalyzer™, and AI Agent Access included. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to your LawMighty portal. See how LawMighty compares to Clio, Smokeball, PracticePanther, and MyCase. Switch from MyCase or Clio with built-in import. Free custom migration from other providers. Now accepting applications.">
 <meta name="theme-color" content="#16224a">
 <meta property="og:title" content="LawMighty — Practice management software for small law firms">
-<meta property="og:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Now accepting applications.">
+<meta property="og:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Switch from MyCase or Clio with built-in import. Free custom migration from other providers. Now accepting applications.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://lawmighty.com/">
 <meta property="og:url" content="https://lawmighty.com">
@@ -49,7 +51,7 @@
 <meta name="twitter:image" content="https://lawmighty.com/og-image.png?v=2">
 <meta name="twitter:image:alt" content="LawMighty — practice management software, $29.99 per month per firm, unlimited users.">
 <meta name="twitter:title" content="LawMighty — Practice management software for small law firms">
-<meta name="twitter:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Now accepting applications.">
+<meta name="twitter:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Switch from MyCase or Clio with built-in import. Free custom migration from other providers. Now accepting applications.">
 <style>
   :root {
     --navy-deep: #0F1838;
@@ -317,6 +319,18 @@
   .agent-cta .fine { font-size: 0.95rem; color: rgba(245,241,232,0.78); }
   @media (max-width: 900px) { .agent-grid { grid-template-columns: 1fr; } }
 
+  /* Switch from MyCase or Clio */
+  .switch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .switch-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem; }
+  .switch-card .eyebrow { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; display: block; margin-bottom: 0.6rem; }
+  .switch-card h3 { font-size: 1.35rem; font-weight: normal; margin-bottom: 0.55rem; color: var(--navy-deep); }
+  .switch-card p { color: #444; font-size: 0.98rem; line-height: 1.55; }
+  .switch-strip { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .switch-strip div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.95rem; color: #444; }
+  .switch-strip strong { display: block; color: var(--navy-deep); font-family: var(--display); font-weight: normal; font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .switch-fine { margin: 1.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .switch .promo { margin-bottom: 2rem; }
+
   /* Promo clips — 16:9, inside the navy feature sections */
   .promo {
     margin: 0;
@@ -349,7 +363,7 @@
     .savings-band { grid-template-columns: repeat(2, 1fr); gap: 20px 8px; padding: 1.75rem; }
     .savings-cell:nth-child(2)::after { display: none; }
     .cols { grid-template-columns: 1fr; }
-    .disc-grid, .disc-strip, .agent-strip { grid-template-columns: 1fr; }
+    .disc-grid, .disc-strip, .agent-strip, .switch-grid, .switch-strip { grid-template-columns: 1fr; }
     section { padding: 3.25rem 0; }
     .early { padding: 2.5rem 1.25rem; }
     .submit-btn { width: 100%; }
@@ -432,13 +446,13 @@
   "applicationCategory": "BusinessApplication",
   "applicationSubCategory": "Legal Practice Management",
   "operatingSystem": "Web",
-  "description": "Practice management software for small law firms. One flat rate per firm, unlimited users. AI Agent Access included.",
+  "description": "Practice management software for small law firms. One flat rate per firm, unlimited users. AI Agent Access included. Built-in import from MyCase or Clio. Free custom migration from other providers.",
   "url": "https://lawmighty.com",
   "offers": {
     "@type": "Offer",
     "price": "29.99",
     "priceCurrency": "USD",
-    "description": "Flat per-firm subscription, unlimited users. AI Agent Access included."
+    "description": "Flat per-firm subscription, unlimited users. AI Agent Access included. Built-in MyCase and Clio import included."
   },
   "publisher": {
     "@type": "Organization",
@@ -642,7 +656,7 @@
               <tr><td>AI Agent Access<span class="note-sm">Your own assistant, connected to the firm portal</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> included<span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant. Firm permissions, an activity log, and undo.</span></td><td data-label="Clio"><span class="partial">Claude &amp; Codex</span><span class="note-sm" style="display:block">Clio Work</span></td><td data-label="Smokeball"><span class="no">—</span></td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="partial">Claude</span><span class="note-sm" style="display:block">paid plans</span></td></tr>
               <tr><td>Family-law depth<span class="note-sm">child support calc, parenting plans, juvenile forms</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> out of the box</td><td data-label="Clio"><span class="partial">generic</span></td><td data-label="Smokeball"><span class="partial">strong forms</span></td><td data-label="PracticePanther"><span class="partial">generic</span></td><td data-label="MyCase"><span class="partial">generic</span></td></tr>
               <tr><td>Conflict checker &amp; contacts import</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
-              <tr><td>One-click Clio data import</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="no">n/a</span></td><td data-label="Smokeball"><span class="partial">migration svc</span></td><td data-label="PracticePanther"><span class="partial">migration svc</span></td><td data-label="MyCase"><span class="partial">migration svc</span></td></tr>
+              <tr><td>MyCase &amp; Clio data import<span class="note-sm">Built-in import. Free custom migration from other providers.</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="no">n/a</span></td><td data-label="Smokeball"><span class="partial">migration svc</span></td><td data-label="PracticePanther"><span class="partial">migration svc</span></td><td data-label="MyCase"><span class="partial">migration svc</span></td></tr>
               <tr><td>Document generation</td><td class="us" data-label="LawMighty"><span class="yes">✓</span> templates</td><td data-label="Clio"><span class="partial">Draft add-on</span></td><td data-label="Smokeball"><span class="yes">✓</span> 20k+ forms</td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
               <tr><td>Automatic time capture</td><td class="us" data-label="LawMighty"><span class="no">—</span></td><td data-label="Clio"><span class="partial">partial</span></td><td data-label="Smokeball"><span class="yes">✓</span> AutoTime</td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="yes">✓</span> Smart Time Finder</td></tr>
               <tr><td>Native e-signature</td><td class="us" data-label="LawMighty"><span class="yes">✓</span><span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto">Drawn or typed, on the web and in the app. Signing record on the certificate page.</span></td><td data-label="Clio"><span class="partial">add-on</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span> Pro+</td></tr>
@@ -652,6 +666,43 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <section class="alt" id="switch">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Moving over</span>
+          <h2>Switch from MyCase or Clio in a few clicks.</h2>
+          <p>Firm owners open Firm Settings and choose Import Data. Pick MyCase or Clio, review the summary, and run the import.</p>
+        </div>
+        <figure class="promo">
+          <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-import-poster.png" aria-label="Switch from MyCase or Clio">
+            <source src="/assets/videos/lawmighty-import.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <div class="switch-grid">
+          <div class="switch-card">
+            <span class="eyebrow">Choose</span>
+            <h3>MyCase or Clio</h3>
+            <p>For MyCase, upload the export zip as-is, or the CSVs. Or choose Clio.</p>
+          </div>
+          <div class="switch-card">
+            <span class="eyebrow">Review</span>
+            <h3>Flagged duplicates</h3>
+            <p>Likely duplicate clients show on the summary. Link them, import as new, or skip.</p>
+          </div>
+          <div class="switch-card">
+            <span class="eyebrow">Run it</span>
+            <h3>Portal access stays off</h3>
+            <p>Imported clients start with client portal access off. No automatic logins. No emails.</p>
+          </div>
+        </div>
+        <div class="switch-strip">
+          <div><strong>Undo, until work starts</strong>An import can be undone until staff start working in the files.</div>
+          <div><strong>Other providers</strong>Free custom migration from other providers.</div>
+        </div>
+        <p class="switch-fine">Included. $29.99 per firm, per month. Unlimited users.</p>
       </div>
     </section>
 
