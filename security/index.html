@@ -1,3 +1,4 @@
+<!-- post-quantum video (Dec 6): 16:9 explainer after the encryption fine print. Native player, poster, controls, playsinline, preload metadata, no autoplay. — delivered 2026-12-06 -->
 <!-- post-quantum transit (Dec 6): ML-KEM on connections from modern browsers, inside the existing encryption section, with a muted note that the protection covers the browser-to-LawMighty connection and does not extend to LawPay or Google. First encryption paragraph unchanged. — delivered 2026-12-06 -->
 <!-- AI Agent Access (Nov 29): confidentiality note for a firm-connected personal assistant. Built-in drafting and analysis stay with the existing provider terms. LawPay copy unchanged. — delivered 2026-11-29 -->
 <!-- privacy + terms (Nov 22): footer links to /privacy and /terms; Netlify 301 redirects send those URLs to the app legal pages so the Google OAuth consent-screen URLs reach https://app.lawmighty.com/privacy and https://app.lawmighty.com/terms — delivered 2026-11-22 -->
@@ -45,6 +46,14 @@
   section.block h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin-bottom: 0.75rem; color: var(--navy-deep); border-bottom: 2px solid var(--terra); padding-bottom: 0.5rem; }
   section.block p { margin-bottom: 0.9rem; font-size: 1.04rem; }
   section.block p.note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  section.block video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0.15rem;
+    border-radius: 8px;
+    background: var(--navy-deep);
+  }
   section.block ul { margin: 0.25rem 0 0.9rem 1.25rem; }
   section.block li { margin-bottom: 0.55rem; font-size: 1.04rem; }
   .personal { background: #fff; border: 1px solid #e3ddd0; border-left: 4px solid var(--terra); border-radius: 8px; padding: 1.4rem 1.6rem; margin: 0 0 2.75rem; font-size: 1.06rem; }
@@ -84,6 +93,9 @@
       <p>Every connection to LawMighty is encrypted in transit with TLS &mdash; browser, mobile apps, everything. And the data itself is encrypted at rest with AES-256 where it's stored, <strong>including backups</strong>. Stolen hardware yields ciphertext, not client files.</p>
       <p>Some attackers record encrypted internet traffic today, hoping to decrypt it years from now with quantum computers. For law firms, whose files stay confidential for decades, that's a real risk. Every connection from a modern browser uses ML-KEM, the post-quantum encryption standard published by NIST in 2024, alongside proven classical encryption. Your clients' information is protected against both today's threats and tomorrow's.</p>
       <p class="note">Applies to connections from modern browsers. This post-quantum protection covers the connection between your browser and LawMighty. It does not extend to third-party services such as LawPay or Google.</p>
+      <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-post-quantum-poster.png" aria-label="Post-quantum encryption">
+        <source src="/assets/videos/lawmighty-post-quantum.mp4" type="video/mp4">
+      </video>
     </section>
 
     <section class="block">
