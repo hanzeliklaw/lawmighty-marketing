@@ -1,3 +1,4 @@
+<!-- Client messaging, matters, and MyCase import detail (12/10/2026): clients message their attorney from the web portal and the iOS and Android apps; staff reply from a firm-wide Messages page, the client file, and the mobile app; unmatched messages have their own tab; push notifications can be turned on or off; staff can bill time for a message. One client file per person, each case its own matter. Editable case overview pinned on Notes. Notes on leads. Refreshed in-app help and Ask, which knows the current page. MyCase import brings over clients, matters, time, invoices, payments, trust, notes and texts (texts and logged notes keep their dates); a newer export adds records without duplicates and corrects trust and balances while keeping staff edits; imported clients get no automatic portal logins; Clio import stays. The import video is unchanged. LawPay copy, brand assets, and the application form unchanged. — delivered 2026-12-10 -->
 <!-- Import video (12/05/2026): the Switch from MyCase or Clio section plays the approved 16:9 import clip with a poster, controls, and no autoplay, same player as the other homepage videos. LawPay copy, brand assets, and the application form unchanged. — delivered 2026-12-05 -->
 <!-- MyCase and Clio import (12/05/2026): built-in import from MyCase or Clio in Firm Settings > Import Data. MyCase accepts the export zip as-is, or the CSVs. The summary flags likely duplicate clients to link, import as new, or skip. Imported clients start with client portal access off — no automatic logins or emails. Imports can be undone until staff start working in the files. Free custom migration from other providers stays. Comparison row, meta descriptions, and structured data updated. LawPay copy, brand assets, and the application form unchanged. — delivered 2026-12-05 -->
 <!-- MightyAnalyzer cloud folders (12/02/2026): the incoming-production lede no longer says to upload the production. A Google Drive or Dropbox folder, including subfolders, is read in memory to build the report and is not copied or stored. LawMighty keeps the finished report and basic file details (name, path, size, modified date). Google Drive access is read-only. Audio, video, and files over 150MB in that folder are skipped. LawPay copy and brand assets unchanged. — delivered 2026-12-02 -->
@@ -34,10 +35,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LawMighty — Practice management software for small law firms</title>
-<meta name="description" content="One flat rate. Unlimited users. Practice management built by attorneys, for the small firms who actually need it — with MightyDiscovery™, MightyAnalyzer™, and AI Agent Access included. Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to your LawMighty portal. See how LawMighty compares to Clio, Smokeball, PracticePanther, and MyCase. Switch from MyCase or Clio with built-in import. Free custom migration from other providers. Now accepting applications.">
+<meta name="description" content="One flat rate. Unlimited users. Practice management built by attorneys, for the small firms who actually need it — with client messaging, MightyDiscovery™, MightyAnalyzer™, and AI Agent Access included. Clients message their attorney from the portal and the iOS and Android apps. Switch from MyCase or Clio with built-in import: MyCase brings over clients, matters, time, invoices, payments, trust, notes and texts, and a newer export can be run again without duplicates. Free custom migration from other providers. Now accepting applications.">
 <meta name="theme-color" content="#16224a">
 <meta property="og:title" content="LawMighty — Practice management software for small law firms">
-<meta property="og:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Switch from MyCase or Clio with built-in import. Free custom migration from other providers. Now accepting applications.">
+<meta property="og:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with client messaging and AI Agent Access included. Clients message from the portal and the iOS and Android apps. MyCase import brings over clients, matters, time, invoices, payments, trust, notes and texts, and can be run again without duplicates. Clio import is included. Now accepting applications.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://lawmighty.com/">
 <meta property="og:url" content="https://lawmighty.com">
@@ -51,7 +52,7 @@
 <meta name="twitter:image" content="https://lawmighty.com/og-image.png?v=2">
 <meta name="twitter:image:alt" content="LawMighty — practice management software, $29.99 per month per firm, unlimited users.">
 <meta name="twitter:title" content="LawMighty — Practice management software for small law firms">
-<meta name="twitter:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with AI Agent Access included. Switch from MyCase or Clio with built-in import. Free custom migration from other providers. Now accepting applications.">
+<meta name="twitter:description" content="One flat rate. Unlimited users. Built by attorneys, for the small firms who actually need it — with client messaging and AI Agent Access included. Clients message from the portal and the iOS and Android apps. MyCase import brings over clients, matters, time, invoices, payments, trust, notes and texts, and can be run again without duplicates. Clio import is included. Now accepting applications.">
 <style>
   :root {
     --navy-deep: #0F1838;
@@ -329,7 +330,30 @@
   .switch-strip div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.95rem; color: #444; }
   .switch-strip strong { display: block; color: var(--navy-deep); font-family: var(--display); font-weight: normal; font-size: 1.1rem; margin-bottom: 0.25rem; }
   .switch-fine { margin: 1.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
-  .switch .promo { margin-bottom: 2rem; }
+  .switch .promo, #switch .promo { margin-bottom: 2rem; }
+  .switch-strip .wide { grid-column: 1 / -1; }
+
+  /* Client messaging */
+  .messages { background: var(--navy); color: var(--cream); }
+  .messages .section-head .kicker { color: var(--terra-light); }
+  .messages .section-head h2 { color: #fff; }
+  .messages .section-head p { color: rgba(245,241,232,0.78); }
+  .messages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .messages-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(245,241,232,0.16); border-radius: 14px; padding: 1.75rem; }
+  .messages-card .eyebrow { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra-light); font-weight: 700; display: block; margin-bottom: 0.6rem; }
+  .messages-card h3 { font-size: 1.35rem; font-weight: normal; color: #fff; margin-bottom: 0.7rem; line-height: 1.25; }
+  .messages-card p { color: rgba(245,241,232,0.88); font-size: 0.98rem; line-height: 1.55; }
+  .messages-strip { margin-top: 1.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .messages-strip div { background: rgba(255,255,255,0.04); border: 1px solid rgba(245,241,232,0.12); border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.95rem; color: rgba(245,241,232,0.85); }
+  .messages-strip strong { display: block; color: #fff; font-family: var(--display); font-weight: normal; font-size: 1.1rem; margin-bottom: 0.25rem; }
+  @media (max-width: 900px) { .messages-grid { grid-template-columns: 1fr; } }
+
+  .file-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .faq-list { display: flex; flex-direction: column; gap: 0.85rem; }
+  .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.5rem; }
+  .faq-item h3 { font-size: 1.22rem; font-weight: normal; color: var(--navy-deep); margin-bottom: 0.35rem; }
+  .faq-item p { color: #444; font-size: 0.98rem; line-height: 1.55; }
 
   /* Promo clips — 16:9, inside the navy feature sections */
   .promo {
@@ -363,7 +387,8 @@
     .savings-band { grid-template-columns: repeat(2, 1fr); gap: 20px 8px; padding: 1.75rem; }
     .savings-cell:nth-child(2)::after { display: none; }
     .cols { grid-template-columns: 1fr; }
-    .disc-grid, .disc-strip, .agent-strip, .switch-grid, .switch-strip { grid-template-columns: 1fr; }
+    .disc-grid, .disc-strip, .agent-strip, .switch-grid, .switch-strip, .messages-strip, .file-grid { grid-template-columns: 1fr; }
+    .switch-strip .wide { grid-column: auto; }
     section { padding: 3.25rem 0; }
     .early { padding: 2.5rem 1.25rem; }
     .submit-btn { width: 100%; }
@@ -446,13 +471,13 @@
   "applicationCategory": "BusinessApplication",
   "applicationSubCategory": "Legal Practice Management",
   "operatingSystem": "Web",
-  "description": "Practice management software for small law firms. One flat rate per firm, unlimited users. AI Agent Access included. Built-in import from MyCase or Clio. Free custom migration from other providers.",
+  "description": "Practice management software for small law firms. One flat rate per firm, unlimited users. Clients message their attorney from the portal and the iOS and Android apps. AI Agent Access included. MyCase import brings over clients, matters, time, invoices, payments, trust, notes and texts, and a newer export can be run again without duplicates. Clio import is included. Free custom migration from other providers.",
   "url": "https://lawmighty.com",
   "offers": {
     "@type": "Offer",
     "price": "29.99",
     "priceCurrency": "USD",
-    "description": "Flat per-firm subscription, unlimited users. AI Agent Access included. Built-in MyCase and Clio import included."
+    "description": "Flat per-firm subscription, unlimited users. Client messaging, AI Agent Access, and built-in MyCase and Clio import included."
   },
   "publisher": {
     "@type": "Organization",
@@ -470,6 +495,70 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can clients message their attorney?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Clients message from the client portal on the web and from the LawMighty app on iOS and Android. Staff reply from a firm-wide Messages page in the admin portal, from the messages on that client's file, and from the mobile app. A message that can't be matched to a client goes to an Unmatched tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do new messages send a notification?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A new message can send a push notification on the client side and the attorney side. Each person turns notifications on or off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can staff bill time for a message?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Staff can bill time for messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the MyCase import bring over?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clients, matters, time, invoices, payments, trust, notes, and texts. Text messages and logged notes keep their original dates. Firm owners open Firm Settings, choose Import Data, and upload the MyCase export zip as-is, or the CSVs. Clio import is in the same place. Likely duplicate clients show on the summary, where you can link them, import them as new, or skip them. Imported clients start with client portal access off — no automatic logins, and no emails. Free custom migration from other providers stays available."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we run the MyCase import again?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A second MyCase export on top of an earlier one adds new records without creating duplicates. It corrects trust and balances and keeps staff edits. An import can be undone until staff start working in the files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can one client have more than one case?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is one client file per person, and each case is its own matter. Time, invoices, payments, notes and dates stay on the right matter. An editable case overview — opposing counsel, addresses, and case details — stays pinned at the top of that client's Notes. Leads in Contacts can have notes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there help inside the product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In-app help is refreshed. Ask, the assistant inside LawMighty, knows which page you're on."
+      }
+    }
+  ]
+}
+</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
@@ -483,6 +572,8 @@
       <p class="status">Now accepting applications</p>
       <div class="hero-cta">
         <a href="#early" class="btn btn-primary">Apply for access</a>
+        <a href="#messages" class="btn btn-ghost">Client messaging</a>
+        <a href="#switch" class="btn btn-ghost">MyCase import</a>
         <a href="#discovery" class="btn btn-ghost">See the discovery tools</a>
         <a href="#agent" class="btn btn-ghost">AI Agent Access</a>
         <a href="#payments" class="btn btn-ghost">LawPay payments</a><!-- pkg178 v2 -->
@@ -519,7 +610,7 @@
   <main>
     <!-- PROMISE -->
     <div class="intro">
-      <p class="vision">LawMighty is a multi-tenant legal practice management platform for solo and small U.S. law firms. Client onboarding, document generation, e-discovery, billing, calendar, and matter management — built by a practicing attorney, with AI-assisted drafting and AI Agent Access included. Unlimited users. Built on the working internal portal of a Tennessee law firm.</p>
+      <p class="vision">LawMighty is a multi-tenant legal practice management platform for solo and small U.S. law firms. Client messaging, onboarding, document generation, e-discovery, billing, calendar, and matter management — built by a practicing attorney, with AI-assisted drafting and AI Agent Access included. Unlimited users. Built on the working internal portal of a Tennessee law firm.</p>
       <div class="price-card" role="note">
         <span class="price">$29.99 per firm, per month.</span>
         <span class="users">Unlimited users. No per-seat tax. AI Agent Access included.</span>
@@ -626,6 +717,37 @@
       </div>
     </section>
 
+    <section class="messages" id="messages">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Client messaging</span>
+          <h2>Clients message you from the portal and the app.</h2>
+          <p>Clients write their attorney from the client portal on the web, and from the LawMighty app on iOS and Android. Staff answer from the firm, from the client's file, and from the same app.</p>
+        </div>
+        <div class="messages-grid">
+          <div class="messages-card">
+            <span class="eyebrow">Portal and app</span>
+            <h3>One thread, both places</h3>
+            <p>A client messages from the web portal or from the iOS or Android app. Staff see that thread on the client's file.</p>
+          </div>
+          <div class="messages-card">
+            <span class="eyebrow">For the firm</span>
+            <h3>A Messages page, and the file</h3>
+            <p>Staff have a firm-wide Messages page in the admin portal, plus messages on each client's file. A message that can't be matched to a client goes to an Unmatched tab.</p>
+          </div>
+          <div class="messages-card">
+            <span class="eyebrow">On the phone</span>
+            <h3>Staff can message too</h3>
+            <p>Staff message from the mobile app. A new message can send a push notification on the client side and the attorney side. Each person turns notifications on or off.</p>
+          </div>
+        </div>
+        <div class="messages-strip">
+          <div><strong>Bill the time</strong>Staff can bill time for a message.</div>
+          <div><strong>Included</strong>Messaging is in the flat $29.99 per firm, per month. Unlimited users.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- FEATURES -->
     <section id="features">
       <div class="wrap">
@@ -647,21 +769,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Matter / case management</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
-              <tr><td>Time, billing &amp; invoicing</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
+              <tr><td>Matter / case management<span class="note-sm">One client file per person. Each case is its own matter.</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span><span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Time, invoices, payments, notes and dates stay on that matter.</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
+              <tr><td>Time, billing &amp; invoicing</td><td class="us" data-label="LawMighty"><span class="yes">✓</span><span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Staff can bill time for a message.</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
               <tr><td>Trust / IOLTA accounting</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="partial">Essential+</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
-              <tr><td>Client portal</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="partial">Essentials+</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
+              <tr><td>Client portal</td><td class="us" data-label="LawMighty"><span class="yes">✓</span><span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Clients message their attorney from the portal.</span></td><td data-label="Clio"><span class="partial">Essentials+</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
               <tr><td>AI discovery drafting<span class="note-sm">MightyDiscovery™ — interrogatories &amp; RFPs drafted from the pleadings</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> built in</td><td data-label="Clio"><span class="partial">add-on</span></td><td data-label="Smokeball"><span class="partial">limited</span></td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="partial">general AI</span></td></tr>
               <tr><td>Discovery production analysis<span class="note-sm">MightyAnalyzer™ — deficiencies &amp; evasions in the other side's responses</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> built in</td><td data-label="Clio"><span class="no">—</span></td><td data-label="Smokeball"><span class="no">—</span></td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="no">—</span></td></tr>
               <tr><td>AI Agent Access<span class="note-sm">Your own assistant, connected to the firm portal</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> included<span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant. Firm permissions, an activity log, and undo.</span></td><td data-label="Clio"><span class="partial">Claude &amp; Codex</span><span class="note-sm" style="display:block">Clio Work</span></td><td data-label="Smokeball"><span class="no">—</span></td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="partial">Claude</span><span class="note-sm" style="display:block">paid plans</span></td></tr>
               <tr><td>Family-law depth<span class="note-sm">child support calc, parenting plans, juvenile forms</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span> out of the box</td><td data-label="Clio"><span class="partial">generic</span></td><td data-label="Smokeball"><span class="partial">strong forms</span></td><td data-label="PracticePanther"><span class="partial">generic</span></td><td data-label="MyCase"><span class="partial">generic</span></td></tr>
               <tr><td>Conflict checker &amp; contacts import</td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
-              <tr><td>MyCase &amp; Clio data import<span class="note-sm">Built-in import. Free custom migration from other providers.</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span></td><td data-label="Clio"><span class="no">n/a</span></td><td data-label="Smokeball"><span class="partial">migration svc</span></td><td data-label="PracticePanther"><span class="partial">migration svc</span></td><td data-label="MyCase"><span class="partial">migration svc</span></td></tr>
+              <tr><td>MyCase &amp; Clio data import<span class="note-sm">Built-in import. Free custom migration from other providers.</span></td><td class="us" data-label="LawMighty"><span class="yes">✓</span><span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">MyCase brings over clients, matters, time, invoices, payments, trust, notes and texts. A newer export adds records without duplicates. No automatic portal logins. Clio import is included.</span></td><td data-label="Clio"><span class="no">n/a</span></td><td data-label="Smokeball"><span class="partial">migration svc</span></td><td data-label="PracticePanther"><span class="partial">migration svc</span></td><td data-label="MyCase"><span class="partial">migration svc</span></td></tr>
               <tr><td>Document generation</td><td class="us" data-label="LawMighty"><span class="yes">✓</span> templates</td><td data-label="Clio"><span class="partial">Draft add-on</span></td><td data-label="Smokeball"><span class="yes">✓</span> 20k+ forms</td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
               <tr><td>Automatic time capture</td><td class="us" data-label="LawMighty"><span class="no">—</span></td><td data-label="Clio"><span class="partial">partial</span></td><td data-label="Smokeball"><span class="yes">✓</span> AutoTime</td><td data-label="PracticePanther"><span class="no">—</span></td><td data-label="MyCase"><span class="yes">✓</span> Smart Time Finder</td></tr>
-              <tr><td>Native e-signature</td><td class="us" data-label="LawMighty"><span class="yes">✓</span><span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto">Drawn or typed, on the web and in the app. Signing record on the certificate page.</span></td><td data-label="Clio"><span class="partial">add-on</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span> Pro+</td></tr>
+              <tr><td>Native e-signature</td><td class="us" data-label="LawMighty"><span class="yes">✓</span><span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Drawn or typed, on the web and in the app. Signing record on the certificate page.</span></td><td data-label="Clio"><span class="partial">add-on</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span> Pro+</td></tr>
               <tr><td>Built-in payments</td><td class="us" data-label="LawMighty"><span class="yes">✓</span> LawPay</td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span> LawPay</td></tr>
-              <tr><td>Native mobile apps</td><td class="us" data-label="LawMighty"><span class="yes">✓</span> iOS &amp; Android<span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto">Client portal in the app: clients sign in to see their case, documents, messages and invoices. Clients pay an invoice in the app by card or bank (eCheck) through LawPay's secure fields, and can choose a saved card or bank account.</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
+              <tr><td>Native mobile apps</td><td class="us" data-label="LawMighty"><span class="yes">✓</span> iOS &amp; Android<span class="note-sm" style="font-weight:400;max-width:16rem;margin-left:auto;margin-right:auto;display:block">Clients message their attorney from the app, and staff can message from the app too. Push notifications for new messages can be turned on or off by each person. Client portal in the app: clients sign in to see their case, documents, messages and invoices. Clients pay an invoice in the app by card or bank (eCheck) through LawPay's secure fields, and can choose a saved card or bank account.</span></td><td data-label="Clio"><span class="yes">✓</span></td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
               <tr><td>Integration marketplace</td><td class="us" data-label="LawMighty"><span class="partial">in development</span><span class="note-sm" style="font-weight:400">Third-party software</span></td><td data-label="Clio"><span class="yes">✓</span> 250+</td><td data-label="Smokeball"><span class="yes">✓</span></td><td data-label="PracticePanther"><span class="yes">✓</span></td><td data-label="MyCase"><span class="yes">✓</span></td></tr>
             </tbody>
           </table>
@@ -674,7 +796,7 @@
         <div class="section-head">
           <span class="kicker">Moving over</span>
           <h2>Switch from MyCase or Clio in a few clicks.</h2>
-          <p>Firm owners open Firm Settings and choose Import Data. Pick MyCase or Clio, review the summary, and run the import.</p>
+          <p>Firm owners open Firm Settings and choose Import Data. Pick MyCase or Clio, review the summary, and run the import. MyCase brings over clients, matters, time, invoices, payments, trust, notes, and texts. Clio import is there too.</p>
         </div>
         <figure class="promo">
           <video controls playsinline preload="metadata" poster="/assets/videos/lawmighty-import-poster.png" aria-label="Switch from MyCase or Clio">
@@ -685,7 +807,7 @@
           <div class="switch-card">
             <span class="eyebrow">Choose</span>
             <h3>MyCase or Clio</h3>
-            <p>For MyCase, upload the export zip as-is, or the CSVs. Or choose Clio.</p>
+            <p>For MyCase, upload the export zip as-is, or the CSVs. Or choose Clio. Text messages and logged notes come over with their original dates.</p>
           </div>
           <div class="switch-card">
             <span class="eyebrow">Review</span>
@@ -699,10 +821,43 @@
           </div>
         </div>
         <div class="switch-strip">
+          <div class="wide"><strong>Run a newer export</strong>A second MyCase export adds new records without creating duplicates. It corrects trust and balances and keeps staff edits.</div>
           <div><strong>Undo, until work starts</strong>An import can be undone until staff start working in the files.</div>
           <div><strong>Other providers</strong>Free custom migration from other providers.</div>
         </div>
         <p class="switch-fine">Included. $29.99 per firm, per month. Unlimited users.</p>
+      </div>
+    </section>
+
+    <section id="files">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">The client file</span>
+          <h2>One person, one file. Each case is its own matter.</h2>
+          <p>Time, invoices, payments, notes and dates stay on the matter they belong to. Notes on that file start with the case itself.</p>
+        </div>
+        <div class="file-grid">
+          <div class="switch-card">
+            <span class="eyebrow">Matters</span>
+            <h3>Each case stands alone</h3>
+            <p>One client file per person. Each case is its own matter, so time, invoices, payments, notes and dates stay on the right matter.</p>
+          </div>
+          <div class="switch-card">
+            <span class="eyebrow">Notes</span>
+            <h3>Case overview, pinned</h3>
+            <p>An editable case overview &mdash; opposing counsel, addresses, and case details &mdash; stays pinned at the top of a client's Notes.</p>
+          </div>
+          <div class="switch-card">
+            <span class="eyebrow">Contacts</span>
+            <h3>Notes on leads</h3>
+            <p>Leads in Contacts can have notes.</p>
+          </div>
+          <div class="switch-card">
+            <span class="eyebrow">Help</span>
+            <h3>Ask knows the page</h3>
+            <p>In-app help is refreshed. Ask, the assistant inside LawMighty, knows which page you're on.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -851,24 +1006,27 @@
     </section>
 
     <!-- HONEST CONTRAST -->
-    <section class="alt">
+    <section class="alt" id="wins">
       <div class="wrap">
         <div class="cols">
           <div class="card win">
             <h3>Where LawMighty wins</h3>
             <ul>
+              <li><strong>Secure client messaging.</strong> <span>Clients message their attorney from the web portal and from the iOS and Android apps. Staff reply from a firm-wide Messages page, from the client's file, and from the mobile app. A message that can't be matched to a client goes to an Unmatched tab. Each person can turn push notifications on or off, and staff can bill time for a message.</span></li>
+              <li><strong>One file, separate matters.</strong> <span>One client file per person, and each case is its own matter. Time, invoices, payments, notes and dates stay on the right matter. An editable case overview &mdash; opposing counsel, addresses, and case details &mdash; stays pinned at the top of the client's Notes. Leads in Contacts can have notes.</span></li>
               <li><strong>Flat per-firm pricing.</strong> <span>Add staff without adding cost. A 5-person firm saves roughly $4,000–$5,000 a year.</span></li>
               <li><strong>AI built into the workflow.</strong> <span>MightyDiscovery™ drafting and MightyAnalyzer™ production analysis are core features, not a premium upsell — metered per use, never a tier.</span></li>
               <li><strong>AI Agent Access.</strong> <span>Connect Claude, ChatGPT, Grok Bot, or another MCP-compatible assistant to your firm's portal. Ask about clients, balances, invoices, payments, and upcoming dates from anywhere, including on the go from your phone. Logging a time entry or adding a case date stays behind firm-level permissions, with an activity log and undo. Included in the flat $29.99.</span></li>
               <li><strong>Real family-law substance.</strong> <span>TN child support calculator, parenting plan generator, and juvenile forms ship working.</span></li>
               <li><strong>No tier hostage-taking.</strong> <span>Trust accounting, the client portal, document generation, and AI Agent Access are all in the base price.</span></li>
-              <li><strong>Native mobile apps — now live.</strong> <span>The native iOS and Android apps are on the App&nbsp;Store and Google Play today, included in the flat price. They include a client portal where clients sign in to see their case, documents, messages and invoices. Clients pay an invoice in the app by card or bank (eCheck) through LawPay's secure fields, and can choose a saved card or bank account.</span>
+              <li><strong>Native mobile apps — now live.</strong> <span>The native iOS and Android apps are on the App&nbsp;Store and Google Play today, included in the flat price. Clients message their attorney from the app, and staff can message from the app too. Push notifications for new messages can be turned on or off by each person. They include a client portal where clients sign in to see their case, documents, messages and invoices. Clients pay an invoice in the app by card or bank (eCheck) through LawPay's secure fields, and can choose a saved card or bank account.</span>
                 <div class="store-badges">
                   <a href="https://apps.apple.com/us/app/lawmighty/id6794940293" target="_blank" rel="noopener"><img class="badge-apple" alt="Download on the App Store" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us"></a>
                   <a href="https://play.google.com/store/apps/details?id=com.lawmighty.app&amp;hl=en_US" target="_blank" rel="noopener"><img class="badge-play" alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"></a>
                 </div>
               </li>
               <li><strong>Native e-signature.</strong> <span>Clients sign on the web portal and in the mobile app with a drawn signature, or type one if they prefer. The signing record — identity, time, device and IP, and the document hash — is embedded with the signature on the certificate page.</span></li>
+              <li><strong>Help on the page you're on.</strong> <span>In-app help is refreshed. Ask, the assistant inside LawMighty, knows which page you're on.</span></li>
               <!-- pkg178 — LawPay -->
               <li><strong>Built-in payments with LawPay.</strong> <span>Clients pay invoices by card or bank (eCheck) in their portal or from an emailed link; invoice payments go to operating and retainers go to trust; every payment lands on the right ledger by itself. Firms already on LawPay <strong>Connect with LawPay</strong> in about a minute &mdash; LawMighty never touches the money.</span>
                 <div class="store-badges" style="align-items:center;gap:10px">
@@ -882,6 +1040,46 @@
             <ul>
               <li><strong>Integration ecosystem.</strong> <span>MightyExchange™, our document-sharing library between firms, is live in a first version, with more coming. Third-party software integrations are still in development.</span></li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Questions</span>
+          <h2>Before you apply</h2>
+          <p>Short answers about messaging, the mobile apps, and moving a firm over from MyCase or Clio.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Can clients message their attorney?</h3>
+            <p>Yes. Clients message from the client portal on the web and from the LawMighty app on iOS and Android. Staff reply from a firm-wide Messages page in the admin portal, from the messages on that client's file, and from the mobile app. A message that can't be matched to a client goes to an Unmatched tab.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do new messages send a notification?</h3>
+            <p>A new message can send a push notification on the client side and the attorney side. Each person turns notifications on or off.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can staff bill time for a message?</h3>
+            <p>Yes. Staff can bill time for messages.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What does the MyCase import bring over?</h3>
+            <p>Clients, matters, time, invoices, payments, trust, notes, and texts. Text messages and logged notes keep their original dates. Firm owners open Firm Settings, choose Import Data, and upload the MyCase export zip as-is, or the CSVs. Clio import is in the same place. Likely duplicate clients show on the summary, where you can link them, import them as new, or skip them. Imported clients start with client portal access off &mdash; no automatic logins, and no emails. Free custom migration from other providers stays available.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can we run the MyCase import again?</h3>
+            <p>Yes. A second MyCase export on top of an earlier one adds new records without creating duplicates. It corrects trust and balances and keeps staff edits. An import can be undone until staff start working in the files.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can one client have more than one case?</h3>
+            <p>Yes. There is one client file per person, and each case is its own matter. Time, invoices, payments, notes and dates stay on the right matter. An editable case overview &mdash; opposing counsel, addresses, and case details &mdash; stays pinned at the top of that client's Notes. Leads in Contacts can have notes.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is there help inside the product?</h3>
+            <p>In-app help is refreshed. Ask, the assistant inside LawMighty, knows which page you're on.</p>
           </div>
         </div>
       </div>

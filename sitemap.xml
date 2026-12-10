@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Client messaging, matters, notes, help, and MyCase import detail on / and /security/ and /deck/ — lastmod bumped 2026-12-10 -->
 <!-- MightyAnalyzer cloud-folder wording on / — lastmod bumped 2026-12-02; /security/ and /deck/ unchanged -->
 <!-- AI Agent Access on / and /security/ — lastmod bumped 2026-11-29; /deck/ unchanged -->
 <!-- payments + mobile portal copy on / and /security/ — lastmod bumped 2026-11-01; /deck/ unchanged -->
@@ -7,19 +8,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lawmighty.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://lawmighty.com/deck/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://lawmighty.com/security/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
